@@ -1,87 +1,366 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CyberQuence - Cyber Security Risk Management</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 0;
-            padding: 0;
-            background-color: #f4f4f4;
-        }
-        header {
-            background-color: #333;
-            color: #fff;
-            padding: 10px 0;
-            text-align: center;
-        }
-        header img {
-            height: 50px;
-            vertical-align: middle;
-        }
-        nav {
-            background-color: #444;
-            color: #fff;
-            padding: 10px;
-            text-align: center;
-        }
-        nav a {
-            color: #fff;
-            margin: 0 15px;
-            text-decoration: none;
-        }
-        .container {
-            padding: 20px;
-        }
-        footer {
-            background-color: #333;
-            color: #fff;
-            text-align: center;
-            padding: 10px 0;
-            position: fixed;
-            bottom: 0;
-            width: 100%;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080817">
+<title>CYBER MAZE | Humans vs AI</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Share+Tech+Mono&display=swap');
+:root{--cyan:#00f5ff;--pink:#ff36a5;--purple:#9b5cff;--bg:#080817;--panel:#10142a;--green:#57ff9a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#e8faff;font-family:'Share Tech Mono',monospace;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:5;opacity:.13;background:repeating-linear-gradient(0deg,transparent 0 3px,#a5caff 4px)}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+header{height:75px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #202c50;background:#080817ed;position:sticky;top:0;z-index:10}
+.logo{font:900 20px Orbitron;color:var(--cyan);letter-spacing:3px;text-shadow:0 0 15px var(--cyan)}
+.logo span{color:var(--pink)}
+nav{display:flex;gap:25px;font-size:12px;color:#b9c6e8}
+nav a:hover{color:var(--cyan)}
+.sound{border:1px solid var(--cyan);color:var(--cyan);padding:9px 14px;background:transparent}
+.sound:hover,.cta:hover{background:var(--cyan);color:#080817;box-shadow:0 0 25px var(--cyan)}
+main{max-width:1250px;margin:auto;padding:30px 25px}
+.hero{text-align:center;padding:65px 10px 35px;position:relative}
+.eyebrow{color:var(--green);letter-spacing:5px;font-size:12px}
+h1{font:900 clamp(35px,7vw,78px) Orbitron;margin:20px 0 12px;line-height:1.15}
+h1 span{color:var(--cyan);text-shadow:0 0 30px #00f5ff88}
+.hero p{color:#9eafd2;font-size:15px;line-height:1.8}
+.cta{display:inline-block;padding:16px 30px;border:1px solid var(--cyan);color:var(--cyan);background:transparent;font:700 12px Orbitron;letter-spacing:2px;margin-top:20px;transition:.2s}
+.pills{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:30px 0}
+.pill{border:1px solid #263452;padding:9px 15px;font-size:11px;color:#b4c6e8;background:#10142a}
+.pill b{color:var(--green)}
+.section-title{font:700 18px Orbitron;letter-spacing:2px;color:var(--cyan);margin:35px 0 18px}
+.arcade{border:1px solid #28375b;background:#090d21;padding:15px;box-shadow:0 0 35px #00e5ff13}
+.arcade-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:15px;font-size:11px;color:var(--green)}
+#maze{display:block;width:100%;height:auto;aspect-ratio:2/1;background:#050817;border:1px solid #1d2852}
+.game-controls{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:15px}
+.game-controls button{background:#111b35;border:1px solid #31517a;color:var(--cyan);padding:11px 17px}
+.game-controls button:hover{border-color:var(--pink);color:var(--pink)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0}
+.stat{background:var(--panel);border:1px solid #243454;padding:18px}
+.stat small{color:#8b9dbc;font-size:10px;letter-spacing:1px}
+.stat strong{display:block;font:700 25px Orbitron;color:var(--cyan);margin-top:10px}
+.stat:nth-child(2) strong{color:var(--pink)}
+.stat:nth-child(3) strong{color:var(--green)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+.card{background:var(--panel);border:1px solid #263453;padding:22px;position:relative;overflow:hidden}
+.card:after{content:"";position:absolute;right:-30px;bottom:-50px;width:120px;height:120px;border:1px solid #00f5ff33;border-radius:50%}
+.card h3{font:700 14px Orbitron;color:var(--cyan)}
+.card p{font-size:12px;line-height:1.8;color:#a6b6d5}
+.tag{font-size:10px;color:var(--green);border:1px solid #285d50;padding:5px 8px;display:inline-block}
+.threat .tag{color:var(--pink);border-color:#71345b}
+.feed{background:#050b19;border:1px solid #253553;padding:15px;height:190px;overflow:hidden;font-size:12px;line-height:2}
+.feed div{border-bottom:1px solid #17213b;padding:3px}
+.feed span{color:var(--green)}
+.feed .bad{color:var(--pink)}
+.sound-panel{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;padding:20px;background:linear-gradient(100deg,#101832,#21102e);border:1px solid #413568}
+.sound-panel h3{font:700 14px Orbitron;color:var(--pink)}
+.sound-panel p{font-size:11px;color:#9eafd2}
+.visualizer{display:flex;align-items:center;gap:3px;height:30px}
+.visualizer i{display:block;width:4px;height:8px;background:var(--cyan);animation:wave .6s infinite alternate}
+.visualizer i:nth-child(2n){animation-delay:.3s}
+.visualizer i:nth-child(3n){animation-delay:.15s}
+.visualizer.paused i{animation-play-state:paused}
+@keyframes wave{to{height:28px}}
+footer{text-align:center;border-top:1px solid #1c2946;padding:30px;color:#6e83a8;font-size:11px;line-height:2;margin-top:50px}
+@media(max-width:650px){
+ header{padding:0 15px;height:65px}
+ nav{display:none}
+ main{padding:15px}
+ .hero{padding:45px 5px 20px}
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .grid{grid-template-columns:1fr}
+ .stat{padding:13px}
+ .arcade{padding:7px}
+ #maze{aspect-ratio:1.4/1}
+}
+</style>
 </head>
 <body>
-    <header>
-        <img src="logo.png" alt="CyberQuence Logo">
-        <h1>CyberQuence</h1>
-    </header>
-    <nav>
-        <a href="#home">Home</a>
-        <a href="#about">About</a>
-        <a href="#services">Services</a>
-        <a href="#contact">Contact</a>
-    </nav>
-    <div class="container">
-        <section id="home">
-            <h2>Welcome to CyberQuence</h2>
-            <p>Your trusted partner in cyber security risk management. We provide comprehensive solutions to protect your business from cyber threats.</p>
-        </section>
-        <section id="about">
-            <h2>About Us</h2>
-            <p>CyberQuence is dedicated to helping businesses identify, assess, and mitigate cyber security risks. Our team of experts has extensive experience in the field.</p>
-        </section>
-        <section id="services">
-            <h2>Our Services</h2>
-            <ul>
-                <li>Risk Assessment</li>
-                <li>Vulnerability Management</li>
-                <li>Incident Response</li>
-                <li>Security Training</li>
-            </ul>
-        </section>
-        <section id="contact">
-            <h2>Contact Us</h2>
-            <p>If you have any questions or need our services, please <a href="mailto:info@cyberquence.com">email us</a>.</p>
-        </section>
-    </div>
-    <footer>
-        <p>&copy; 2024 CyberQuence. All rights reserved.</p>
-    </footer>
+<header>
+<div class="logo">CYBER<span>_</span>MAZE</div>
+<nav><a href="#arena">THE ARENA</a><a href="#teams">THE TEAMS</a><a href="#intel">LIVE INTEL</a></nav>
+<button class="sound" id="musicTop">♫ SOUND OFF</button>
+</header>
+
+<main>
+<section class="hero">
+<div class="eyebrow">[ CYBERSECURITY · NEXT GENERATION ]</div>
+<h1>HUMANS <span>VS</span><br>MACHINES</h1>
+<p>The digital world is a maze.<br>
+The defenders are hunting. The hackers are running.<br>
+Some are human. Some are powered by AI. Nobody knows who is who.</p>
+<a class="cta" href="#arena">▶ ENTER THE CYBER MAZE</a>
+<div class="pills">
+<div class="pill"><b>●</b> NETWORK ONLINE</div>
+<div class="pill">AI ACTIVITY: <b>UNPREDICTABLE</b></div>
+<div class="pill">THREAT LEVEL: <b id="level">ELEVATED</b></div>
+</div>
+</section>
+
+<section id="arena">
+<div class="section-title">// THE DIGITAL ARENA</div>
+<div class="arcade">
+<div class="arcade-top">
+<span>◉ LIVE SIMULATION / RANDOM MOVEMENT</span>
+<span id="gameStatus">SYSTEM READY</span>
+</div>
+<canvas id="maze" width="1000" height="500"></canvas>
+<div class="game-controls">
+<button id="start">▶ START SIMULATION</button>
+<button id="pause">Ⅱ PAUSE</button>
+<button id="shuffle">⟳ RANDOMISE</button>
+</div>
+</div>
+<div class="stats">
+<div class="stat"><small>ACTIVE DEFENDERS</small><strong id="defenders">04</strong></div>
+<div class="stat"><small>ROGUE THREATS</small><strong id="threats">07</strong></div>
+<div class="stat"><small>PACKETS SECURED</small><strong id="packets">1284</strong></div>
+<div class="stat"><small>THREAT LEVEL</small><strong id="risk">68%</strong></div>
+</div>
+</section>
+
+<section id="teams">
+<div class="section-title">// CHOOSE YOUR SIDE</div>
+<div class="grid">
+<div class="card">
+<span class="tag">DEFENCE FORCE / BLUE TEAM</span>
+<h3>◉ CYBER PROFESSIONALS</h3>
+<p>Security analysts, ethical hackers, incident responders and digital forensics experts. Human instinct meets machine intelligence.</p>
+<p>OPERATIONS: Threat hunting · SOC · Incident response</p>
+</div>
+<div class="card">
+<span class="tag">AI DEFENCE / NEURAL TEAM</span>
+<h3>✧ SENTINEL AI</h3>
+<p>Autonomous security agents scanning the digital maze, detecting anomalies and supporting human defenders at machine speed.</p>
+<p>OPERATIONS: Detection · Intelligence · Automation</p>
+</div>
+<div class="card threat">
+<span class="tag">ADVERSARY / RED TEAM</span>
+<h3>◈ ROGUE HACKERS</h3>
+<p>Shadow operators, elusive digital identities and unpredictable adversaries. Their next move is never guaranteed.</p>
+<p>THREATS: Intrusion · Deception · Evasion</p>
+</div>
+<div class="card threat">
+<span class="tag">AUTONOMOUS ADVERSARY</span>
+<h3>⚡ CHAOS AI</h3>
+<p>Machine-powered rogue entities generating unpredictable threat patterns and challenging traditional security assumptions.</p>
+<p>THREATS: Synthetic identities · AI-driven attacks · Anomalies</p>
+</div>
+</div>
+</section>
+
+<section id="intel">
+<div class="section-title">// LIVE THREAT INTELLIGENCE</div>
+<div class="feed" id="feed" aria-live="polite">
+<div><span>[SYSTEM]</span> CYBER MAZE INITIALISED</div>
+<div><span>[AI]</span> SENTINEL SCANNING NETWORK</div>
+<div><span class="bad">[ALERT]</span> UNKNOWN ENTITY DETECTED</div>
+</div>
+</section>
+
+<section>
+<div class="section-title">// THE 80s ARCADE EXPERIENCE</div>
+<div class="sound-panel">
+<div>
+<h3>♫ NEON PURSUIT — ORIGINAL SYNTHWAVE</h3>
+<p>Procedural retro arcade soundtrack · Synth bass · Arpeggios · 8-bit percussion</p>
+</div>
+<div class="visualizer paused" id="visualizer">
+<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+</div>
+<button class="sound" id="musicBottom">▶ PLAY SOUNDTRACK</button>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="logo">CYBER<span>_</span>MAZE</div>
+THE FUTURE OF CYBER DEFENCE IS A TEAM SPORT.<br>
+HUMAN INTELLIGENCE + ARTIFICIAL INTELLIGENCE.<br>
+© 2026 CYBER MAZE // ALL SYSTEMS NOMINAL
+</footer>
+
+<script>
+// Procedurally generated arcade maze and random character movement
+const canvas=document.getElementById('maze');
+const ctx=canvas.getContext('2d');
+const cols=40,rows=20;
+let walls=[],dots=[],players=[],running=false,frame=0;
+const rand=(n)=>Math.floor(Math.random()*n);
+const colors=['#00f5ff','#54ff9b','#ffe66d','#b18aff'];
+const badColors=['#ff36a5','#ff6633','#d15cff','#ff2255'];
+
+function makeMaze(){
+ walls=Array.from({length:rows},(_,y)=>
+ Array.from({length:cols},(_,x)=>
+ x===0||y===0||x===cols-1||y===rows-1||
+ (Math.random()<.20 && !(x>16&&x<24&&y>7&&y<13))
+ ));
+ dots=[];
+ for(let y=1;y<rows-1;y++)for(let x=1;x<cols-1;x++)
+ if(!walls[y][x]&&Math.random()>.14)dots.push({x,y});
+ players=[];
+ for(let i=0;i<4;i++)players.push({x:2+i*2,y:2,team:0,c:colors[i],dir:rand(4),speed:1+Math.random()});
+ for(let i=0;i<7;i++)players.push({x:cols-4-rand(4),y:rows-3-rand(4),team:1,c:badColors[i%4],dir:rand(4),speed:1+Math.random()});
+}
+
+function move(p){
+ if(Math.random()<.11)p.dir=rand(4);
+ let dirs=[[1,0],[-1,0],[0,1],[0,-1]];
+ let [dx,dy]=dirs[p.dir];
+ if(Math.random()<.08){dx=0;dy=0}
+ let nx=p.x+dx,ny=p.y+dy;
+ if(nx>0&&nx<cols-1&&ny>0&&ny<rows-1&&!walls[ny][nx]){
+ p.x=nx;p.y=ny;
+ }else p.dir=rand(4);
+}
+
+function draw(){
+ const w=canvas.width/cols,h=canvas.height/rows;
+ ctx.fillStyle='#050817';ctx.fillRect(0,0,canvas.width,canvas.height);
+ // Neon maze walls
+ for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){
+ if(walls[y][x]){
+ ctx.shadowBlur=8;ctx.shadowColor='#165cff';
+ ctx.fillStyle='#101b45';ctx.fillRect(x*w+2,y*h+2,w-4,h-4);
+ ctx.strokeStyle='#2847a1';ctx.strokeRect(x*w+2,y*h+2,w-4,h-4);
+ }}
+ ctx.shadowBlur=0;
+ // Data packets
+ for(const d of dots){
+ ctx.fillStyle='#6b8dff';
+ ctx.globalAlpha=.45+.5*Math.sin(frame*.08+d.x);
+ ctx.beginPath();ctx.arc(d.x*w+w/2,d.y*h+h/2,1.6,0,Math.PI*2);ctx.fill();
+ }
+ ctx.globalAlpha=1;
+ // Characters
+ for(const p of players){
+ let x=p.x*w+w/2,y=p.y*h+h/2;
+ ctx.shadowBlur=15;ctx.shadowColor=p.c;ctx.fillStyle=p.c;
+ if(p.team===0){
+ // Pac-style defender
+ let angle=frame*.15;
+ ctx.beginPath();ctx.moveTo(x,y);
+ ctx.arc(x,y,Math.min(w,h)*.42,angle,Math.PI*2-angle);
+ ctx.closePath();ctx.fill();
+ }else{
+ // Ghost-like rogue
+ ctx.beginPath();ctx.arc(x,y-1,w*.35,Math.PI,0);
+ ctx.lineTo(x+w*.35,y+h*.3);
+ ctx.lineTo(x+w*.1,y+h*.18);
+ ctx.lineTo(x,y+h*.3);
+ ctx.lineTo(x-w*.1,y+h*.18);
+ ctx.lineTo(x-w*.35,y+h*.3);
+ ctx.closePath();ctx.fill();
+ ctx.fillStyle='#fff';
+ ctx.beginPath();ctx.arc(x-w*.1,y-1,2.5,0,7);ctx.arc(x+w*.1,y-1,2.5,0,7);ctx.fill();
+ }
+ }
+ ctx.shadowBlur=0;
+ ctx.fillStyle='#00f5ff';ctx.font='12px monospace';
+ ctx.fillText('DEFENCE NETWORK // '+(running?'HUNT ACTIVE':'STANDBY'),12,18);
+ if(running){
+ frame++;
+ if(frame%7===0)players.forEach(move);
+ if(frame%12===0){
+ let d=rand(dots.length);
+ if(dots[d])dots.splice(d,1);
+ document.getElementById('packets').textContent=1284+Math.floor(frame/12);
+ }
+ requestAnimationFrame(draw);
+ }
+}
+function update(){
+ if(!running)return;
+ draw();
+}
+function start(){
+ if(running)return;
+ running=true;
+ document.getElementById('gameStatus').textContent='● HUNT IN PROGRESS';
+ document.getElementById('start').textContent='▶ RUNNING';
+ draw();
+}
+function pause(){
+ running=false;
+ document.getElementById('gameStatus').textContent='SIMULATION PAUSED';
+ document.getElementById('start').textContent='▶ RESUME';
+ draw();
+}
+makeMaze();draw();
+document.getElementById('start').onclick=start;
+document.getElementById('pause').onclick=pause;
+document.getElementById('shuffle').onclick=()=>{
+ makeMaze();frame=0;running=false;draw();
+ document.getElementById('gameStatus').textContent='NEW MAZE GENERATED';
+ document.getElementById('start').textContent='▶ START SIMULATION';
+};
+
+// Random intelligence feed
+const events=[
+['AI','SENTINEL DETECTED AN ANOMALOUS PATTERN'],
+['ALERT','UNKNOWN ENTITY ENTERED THE MAZE'],
+['DEFENCE','HUMAN ANALYST INVESTIGATING SIGNAL'],
+['AI','NEURAL NETWORK UPDATED THREAT SCORE'],
+['THREAT','ROGUE IDENTITY CHANGED SIGNATURE'],
+['NETWORK','UNUSUAL TRAFFIC FLAGGED'],
+['DEFENCE','INCIDENT RESPONSE TEAM MOBILISED'],
+['AI','AUTONOMOUS DEFENCE AGENT ACTIVATED'],
+['THREAT','SHADOW ENTITY MOVING'],
+['SYSTEM','ENCRYPTION STATUS NOMINAL']
+];
+function addFeed(){
+ const [type,msg]=events[rand(events.length)];
+ const el=document.createElement('div');
+ el.innerHTML='<span class="'+(type==='ALERT'||type==='THREAT'?'bad':'')+'">['+type+']</span> '+msg;
+ const feed=document.getElementById('feed');
+ feed.prepend(el);
+ while(feed.children.length>7)feed.lastChild.remove();
+ document.getElementById('risk').textContent=rand(40)+50+'%';
+ document.getElementById('threats').textContent=String(rand(7)+4).padStart(2,'0');
+ document.getElementById('defenders').textContent=String(rand(3)+3).padStart(2,'0');
+ document.getElementById('level').textContent=['GUARDED','ELEVATED','CRITICAL','UNKNOWN'][rand(4)];
+}
+setInterval(addFeed,2200);
+
+// Original synthesised 80s arcade music using Web Audio API
+let audio=null,playing=false,master=null,interval=null,step=0;
+const melody=[0,7,12,7,4,7,11,7,0,7,14,12,11,7,4,2];
+function note(freq,duration,wave='square',volume=.045){
+ const osc=audio.createOscillator(),gain=audio.createGain();
+ osc.type=wave;osc.frequency.value=freq;
+ gain.gain.setValueAtTime(volume,audio.currentTime);
+ gain.gain.exponentialRampToValueAtTime(.001,audio.currentTime+duration);
+ osc.connect(gain);gain.connect(master);
+ osc.start();osc.stop(audio.currentTime+duration);
+}
+function musicStep(){
+ let n=melody[step%melody.length];
+ note(110*Math.pow(2,n/12),.18,'square',.035);
+ if(step%4===0)note(55,.27,'triangle',.11);
+ if(step%2===0)note(880,.04,'square',.012);
+ if(step%4===2)note(165,.1,'sawtooth',.025);
+ step++;
+}
+async function toggleMusic(){
+ if(!audio){
+ audio=new (window.AudioContext||window.webkitAudioContext)();
+ master=audio.createGain();master.gain.value=.65;master.connect(audio.destination);
+ }
+ if(audio.state==='suspended')await audio.resume();
+ playing=!playing;
+ if(playing){
+ musicStep();interval=setInterval(musicStep,180);
+ }else clearInterval(interval);
+ document.getElementById('musicTop').textContent=playing?'♫ SOUND ON':'♫ SOUND OFF';
+ document.getElementById('musicBottom').textContent=playing?'Ⅱ PAUSE SOUNDTRACK':'▶ PLAY SOUNDTRACK';
+ document.getElementById('visualizer').classList.toggle('paused',!playing);
+}
+document.getElementById('musicTop').onclick=toggleMusic;
+document.getElementById('musicBottom').onclick=toggleMusic;
+</script>
 </body>
 </html>
