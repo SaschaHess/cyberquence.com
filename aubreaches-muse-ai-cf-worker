@@ -1,0 +1,29 @@
+const ORIGIN = "https://muse.ai/s/australia-breach-tracker-public-jxl6xfxlaxhgxqxtxh/Hfijv5nsh88ntv4eZyBASUBuR2ENiFsXM-0Y4uXjkk4";
+
+export default {
+  async fetch(request) {
+    const url = new URL(request.url);
+
+    // Root serves the tracker; other paths (assets etc.) pass through to muse.ai
+    const target = (url.pathname === "/" || url.pathname === "/index.html")
+      ? ORIGIN + url.search
+      : "https://muse.ai" + url.pathname + url.search;
+
+    const res = await fetch(target, {
+      method: request.method,
+      headers: request.headers,
+      redirect: "follow",
+    });
+
+    const type = res.headers.get("content-type") || "";
+    if (!type.includes("text/html")) return res;
+
+    // Rewrite any absolute links back to the Muse URL so navigation stays on your domain
+    let html = await res.text();
+    html = html.split(ORIGIN).join("");
+    const headers = new Headers(res.headers);
+    headers.delete("content-security-policy");
+    headers.delete("x-frame-options");
+    return new Response(html, { status: res.status, headers });
+  }
+};
